@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Kashmita Meher</title>
+    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="faq.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html#home" class="logo">Kashmita <span>Meher</span></a>
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+
+        <nav class="navbar">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#contact">Contact</a>
+            <button class="gradient-btn" onclick="location.href='index.html#contact'">Contact Me</button>
+        </nav>
+    </header>
+
+    <section class="faq-page">
+        <h2 class="heading">Frequently Asked <span>Questions</span></h2>
+
+        <div class="faq-list">
+            <details>
+                <summary>What services do you offer?</summary>
+                <p>I design and build responsive websites, from UI/UX design to frontend and backend development.</p>
+            </details>
+
+            <details>
+                <summary>How long does a project take?</summary>
+                <p>A simple portfolio or landing page takes about 1 to 2 weeks. Bigger projects depend on the features needed.</p>
+            </details>
+
+            <details>
+                <summary>How can I contact you?</summary>
+                <p>Use the contact form on the home page or email me directly. I usually reply within a day or two.</p>
+            </details>
+
+            <details>
+                <summary>Do you work on freelance projects?</summary>
+                <p>Yes, I am open to freelance work and collaborations.</p>
+            </details>
+
+            <details>
+                <summary>What kind of video editing do you do?</summary>
+                <p>I do basic editing for short videos and reels: trimming, cuts, transitions, text, music, and applying filters and ready-made templates.</p>
+            </details>
+
+            <details>
+                <summary>Which software do you use?</summary>
+                <p>I edit using CapCut / Canva. I can also work with templates you already like.</p>
+            </details>
+
+            <details>
+                <summary>Can you edit using my template or reference video?</summary>
+                <p>Yes. Share a template or a sample video you like, and I will match its style, filters and transitions as closely as I can.</p>
+            </details>
+
+            <details>
+                <summary>How long does a video take to edit?</summary>
+                <p>A short reel usually takes 1 to 2 days. Longer videos or many revisions can take more time, and I will tell you the timeline before I start.</p>
+            </details>
+
+            <details>
+                <summary>What do I need to send you?</summary>
+                <p>Send your raw clips, any music or logo you want to use, and a short note about the style or mood. A reference video helps a lot.</p>
+            </details>
+
+            <details>
+                <summary>Do you offer revisions?</summary>
+                <p>Yes, I offer 1 to 2 rounds of small changes, such as text, music or trimming, so the final video matches what you imagined.</p>
+            </details>
+
+            <details>
+                <summary>Do you do advanced work like motion graphics or VFX?</summary>
+                <p>My focus is clean, simple edits using templates and filters. For advanced animation or visual effects, I will let you know honestly if it is beyond my current level.</p>
+            </details>
+
+            <details>
+                <summary>In which format will I get the final video?</summary>
+                <p>You will get an MP4 file sized for Instagram, YouTube or WhatsApp, depending on where you plan to post it.</p>
+            </details>
+
+            <details>
+                <summary>How do I start a project with you?</summary>
+                <p>Send me a message through the contact form or on Telegram with a short description of your video, and I will reply within a day or two.</p>
+            </details>
+        </div>
+
+        <div class="faq-back">
+            <a href="index.html" class="btn">Back to Home</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="https://github.com/kashmita-dot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github-alt"></i></a>
+            <a href="https://linkedin.com/in/kashmita-meher-9522a8403" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/kashihihi.__/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://t.me/Kashie_web" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+
+        <ul class="list">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <p class="copyright">© Kashmita Meher | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const menuIcon = document.querySelector('#menu-icon');
+        const navbar = document.querySelector('.navbar');
+        menuIcon.addEventListener('click', () => {
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+            navbar.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
