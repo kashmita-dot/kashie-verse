@@ -39,3 +39,28 @@ window.addEventListener('scroll', () => {
     const pageHeight = document.documentElement.scrollHeight;
     toTop.classList.toggle('show', scrolled >= pageHeight - 100);
 });
+
+const form = document.querySelector('#contact-form');
+const formStatus = document.querySelector('#form-status');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formStatus.textContent = 'Sending...';
+
+    try {
+        const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+            form.reset();
+            formStatus.textContent = 'Thanks! Your message has been sent.';
+        } else {
+            formStatus.textContent = 'Oops, something went wrong. Please try again.';
+        }
+    } catch (err) {
+        formStatus.textContent = 'Network error. Please try again.';
+    }
+});
