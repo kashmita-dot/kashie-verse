@@ -64,3 +64,51 @@ form.addEventListener('submit', async (e) => {
         formStatus.textContent = 'Network error. Please try again.';
     }
 });
+
+/* ===== Projects slider (4 projects per slide) ===== */
+const PROJECTS_PER_SLIDE = 4;
+const track = document.querySelector('.slider-track');
+const prevBtn = document.querySelector('.arrow.prev');
+const nextBtn = document.querySelector('.arrow.next');
+const dotsBox = document.querySelector('.slider-dots');
+
+if (track) {
+    const cards = [...track.querySelectorAll('.project-card')];
+
+    // group the cards into slides of 4
+    track.innerHTML = '';
+    for (let i = 0; i < cards.length; i += PROJECTS_PER_SLIDE) {
+        const slide = document.createElement('div');
+        slide.className = 'slide';
+        cards.slice(i, i + PROJECTS_PER_SLIDE).forEach(card => slide.appendChild(card));
+        track.appendChild(slide);
+    }
+
+    const totalSlides = track.children.length;
+    let current = 0;
+
+    // dots
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('span');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsBox.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+        current = Math.max(0, Math.min(index, totalSlides - 1));
+        track.style.transform = `translateX(-${current * 100}%)`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === totalSlides - 1;
+        [...dotsBox.children].forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(current - 1));
+    nextBtn.addEventListener('click', () => goToSlide(current + 1));
+    goToSlide(0);
+
+    // hide controls if everything fits on one slide
+    if (totalSlides === 1) {
+        prevBtn.style.visibility = nextBtn.style.visibility = 'hidden';
+        dotsBox.style.display = 'none';
+    }
+}
