@@ -467,6 +467,7 @@ section{
     line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -587,9 +588,10 @@ section{
     }
 
     .project-card p {
-        font-size: 1.05rem;
-        -webkit-line-clamp: 2;
-    }
+    font-size: 1.05rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
 
     .project-btn {
         padding: 0.6rem 1.4rem;
