@@ -195,7 +195,7 @@ section{
 .social-icons a:hover{
     color: var(--text-color);
     background-color: var(--main-color);
-    transform: scale(1.2)translateY(-5px);
+    transform: scale(1.2) translateY(-5px);
     box-shadow: 0 0 25px var(--main-color);
 }
 .btn-group{
@@ -304,7 +304,7 @@ section{
     justify-content: center;
     align-items: center;
     background-color: var(--main-color);
-    height: auto;                            
+    height: auto;
     min-height: clamp(26rem, 30vw, 34rem);
     border-radius: clamp(2rem, 3vw, 3rem);
     cursor: pointer;
@@ -312,7 +312,7 @@ section{
     transition: 0.4s ease-in-out;
 }
 .service-box:hover{
-    background: var(--scond-bg-color);
+    background: var(--second-bg-color);
     color: var(--main-color);
     border: 5px solid var(--main-color);
     transform: scale(1.03);
@@ -357,94 +357,16 @@ section{
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 20px rgba(255, 77, 141, 0.45));
 }
-.projects{
+
+.projects {
     background-color: var(--second-bg-color);
+    min-height: auto;
+    padding: 8rem 5%;
 }
-/* .projects-box{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    place-items: center;
-    gap: 3rem;
-    row-gap: 5rem;
-} */
-.project-card{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background-color: var(--bg-color);
-    border: 2px solid var(--main-color);
-    border-radius: 3rem;
-    gap: 2rem;
-    padding: 5rem 2rem;
-    overflow: hidden;
-    cursor: pointer;
-    box-shadow: 0 0 5px var(--main-color);
-    transition: 0.3s ease;
-}
-.project-card:hover{
-    box-shadow: 0 0 25px var(--main-color),
-                0 0 50px var(--main-color);
-    transform: scale(1.02);
-}
-.project-card img{
-    max-width: 400px;
-    border-radius: 2rem;
-    object-fit: cover;
-}
-.project-card h4{
-    font-size: 2rem;
-    font-weight: 700;
-}
-.project-card p{
-    font-size: 1.6rem;
-    font-weight: 600;
-}
-.project-preview {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-radius: 15px;
-    margin-bottom: 20px;
+.projects .heading {
+    margin: 3rem 0;
 }
 
-.project-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    transition: 0.4s ease;
-}
-
-.project-preview:hover img {
-    transform: scale(1.05);
-}
-
-.project-card {
-    overflow: hidden;
-}
-
-.project-btn {
-    display: inline-block;
-    padding: 15px 35px;
-    background: #ff1685;
-    color: #000;
-    text-decoration: none;
-    border-radius: 50px;
-    font-size: 18px;
-    font-weight: 700;
-    margin-top: 10px;
-    box-shadow: 0 0 20px #ff1685;
-    transition: 0.3s ease;
-}
-
-.project-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 30px #ff1685;
-}
-
-/* ================= PROJECTS SLIDER ================= */
 .projects-slider {
     display: flex;
     align-items: center;
@@ -455,39 +377,127 @@ section{
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    padding: 4rem 2rem;      /* keeps the neon glow and hover scale from being clipped */
+    padding: 4rem 2rem;
     margin: -4rem -2rem;
 }
 
 .slider-track {
     display: flex;
-    transition: transform 0.6s ease;
+    transition: transform 0.5s ease;
+    touch-action: pan-y;
+    will-change: transform;
+    user-select: none;
+}
+.slider-track.dragging {
+    transition: none;
+}
+.slider-track img {
+    -webkit-user-drag: none;
+    user-select: none;
 }
 
-/* JS creates these: 4 cards per slide */
 .slide {
     flex: 0 0 100%;
     min-width: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5rem 3rem;
-    align-items: start;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
 }
 
-.slide .project-card {
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 1.5rem 1.2rem;
+    gap: 0.8rem;
+    background-color: var(--bg-color);
+    border: 2px solid var(--main-color);
+    border-radius: 1.8rem;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 0 5px var(--main-color);
+    transition: 0.3s ease;
+}
+.project-card:hover {
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color);
+    transform: scale(1.03);
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
     height: 100%;
+    gap: 0.8rem;
+}
+
+.project-preview {
+    width: 100%;
+    height: 110px;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+.project-preview img {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: 0.4s ease;
+}
+.project-preview:hover img {
+    transform: scale(1.05);
+}
+
+.project-card h4 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+.project-card p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: #ff1685;
+    color: #000;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: auto;
+    box-shadow: 0 0 12px #ff1685;
+    transition: 0.3s ease;
+}
+.project-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff1685;
 }
 
 .arrow {
-    width: 5.5rem;
-    height: 5.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
     flex-shrink: 0;
     border: none;
     border-radius: 50%;
     background: var(--main-color);
     color: #000;
-    font-size: 2rem;
+    font-size: 1.6rem;
     cursor: pointer;
     box-shadow: 0 0 20px var(--main-color);
     transition: 0.3s ease;
@@ -506,7 +516,7 @@ section{
     display: flex;
     justify-content: center;
     gap: 1.2rem;
-    margin-top: 5rem;
+    margin-top: 2.5rem;
 }
 .slider-dots span {
     width: 1.2rem;
@@ -522,10 +532,69 @@ section{
     transform: scale(1.3);
 }
 
-@media (max-width: 768px) {
-    .slide { grid-template-columns: 1fr; }
-    .arrow { width: 4.2rem; height: 4.2rem; font-size: 1.6rem; }
-    .projects-slider { gap: 1rem; }
+@media (max-width: 991px) {
+    .slide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .project-preview {
+        height: 130px;
+    }
+}
+
+@media (max-width: 600px) {
+    .projects {
+        padding: 8rem 3%;
+    }
+
+    .projects-slider {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .slider-viewport {
+        order: 1;
+        flex: 0 0 100%;
+        padding: 3rem 0.6rem;
+        margin: -3rem 0;
+    }
+
+    .arrow {
+        order: 2;
+        width: 4rem;
+        height: 4rem;
+        font-size: 1.4rem;
+        margin-top: 1rem;
+    }
+
+    .slide {
+        gap: 1rem;
+    }
+
+    .project-card {
+        padding: 1rem 0.8rem;
+        border-radius: 1.4rem;
+        gap: 0.6rem;
+    }
+
+    .project-preview {
+        height: 80px;
+        border-radius: 0.8rem;
+    }
+
+    .project-card h4 {
+        font-size: 1.3rem;
+    }
+
+    .project-card p {
+        font-size: 1.05rem;
+        -webkit-line-clamp: 2;
+    }
+
+    .project-btn {
+        padding: 0.6rem 1.4rem;
+        font-size: 1.1rem;
+    }
 }
 
 .contact{
@@ -586,14 +655,12 @@ section{
     font-size: 16px;
 }
 
-/* ========== LAPTOP (SMALL) ========== */
 @media (max-width: 1285px) {
     html {
         font-size: 55%;
     }
 }
 
-/* ========== TABLET ========== */
 @media (max-width: 991px) {
     #menu-icon {
         display: block;
@@ -666,7 +733,6 @@ section{
     }
 }
 
-/* ========== PHONE ========== */
 @media (max-width: 600px) {
     .services-container {
         grid-template-columns: 1fr;
@@ -684,7 +750,6 @@ section{
     }
 }
 
-/* ========== SMALL PHONE ========== */
 @media (max-width: 450px) {
     html {
         font-size: 50%;
@@ -742,11 +807,10 @@ section{
 
 .typing {
     display: inline-block;
-    min-height: 1.3em;  
+    min-height: 1.3em;
     min-width: 10ch;
 }
 
-/* ================= CONTACT SECTION ================= */
 :root {
     --bg: #1a0212;
     --surface: rgba(255, 255, 255, 0.04);
@@ -764,7 +828,6 @@ section{
     background: var(--bg);
 }
 
-/* soft colour glows behind the section */
 #contact::before,
 #contact::after {
     content: "";
@@ -790,7 +853,6 @@ section{
     align-items: start;
 }
 
-/* ---------- left: intro ---------- */
 #contact .intro h2 {
     font-size: 5.5rem;
     line-height: 1.1;
@@ -845,7 +907,6 @@ section{
     font-size: 1.3rem;
 }
 
-/* ---------- right: form card ---------- */
 #contact form {
     font-size: 1.8rem;
     padding: 36px;
@@ -861,7 +922,6 @@ section{
 }
 #contact .full { grid-column: 1 / -1; }
 
-/* floating-label fields */
 #contact .field { position: relative; }
 #contact .field input,
 #contact .field textarea {
@@ -889,7 +949,6 @@ section{
     border-color: var(--pink);
     box-shadow: 0 0 0 4px rgba(255, 61, 139, .18);
 }
-/* label floats up when focused or filled */
 #contact .field input:focus + label,
 #contact .field input:not(:placeholder-shown) + label,
 #contact .field textarea:focus + label,
