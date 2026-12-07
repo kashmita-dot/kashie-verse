@@ -19,7 +19,7 @@ html{
 }
 body{
     background: #330a1f;
-    color: var(--text-color);
+    color:#e5d5de;
 }
 .header{
     position: fixed;
